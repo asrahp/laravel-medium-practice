@@ -19,14 +19,14 @@
 
         @if ($user->image)
             <div>
-                <img src="{{ Storage::url($user->image) }}" alt="{{ $user->name }}" class="w-20 h-20 rounded-full">
+                <img src="{{ $user->imageUrl() }}" alt="{{ $user->name }}" class="w-20 h-20 rounded-full">
             </div>
         @endif
 
         {{-- Image --}}
         <div>
             <x-input-label for="image" :value="__('Avatar')" />
-            <x-text-input id="image" class="block mt-1 w-full" type="file" name="image" :value="old('image')" autofocus />
+            <x-text-input id="image" class="block mt-1 w-full" type="file" name="image" />
             <x-input-error :messages="$errors->get('image')" class="mt-2" />
         </div>
 
@@ -74,7 +74,7 @@
         {{-- Bio --}}
         <div>
             <x-input-label for="bio" :value="__('Bio')" />
-            <x-input-textarea id="bio" class="block mt-1 w-full" type="text" name="bio">{{ old('bio' , $user->bio) }}</x-input-textarea>
+            <x-input-textarea id="bio" class="block mt-1 w-full" name="bio">{{ old('bio' , $user->bio) }}</x-input-textarea>
             <x-input-error :messages="$errors->get('bio')" class="mt-2" />
         </div>
 

@@ -10,7 +10,7 @@
                     @if ($post->user->image)
                         <img src="{{ $post->user->imageUrl() }}" alt="{{ $post->user->name }}" class="w-12 h-12 rounded-full">
                     @else
-                        <img src="./img/dummy-avatar.png" alt="avatar-pic" class="w-12 h-12 rounded-full">    
+                        <img src="{{ asset('img/dummy-avatar.png') }}" alt="avatar-pic" class="w-12 h-12 rounded-full">    
                     @endif
                 </div>
 
@@ -52,6 +52,7 @@
                 {{-- Clap Section --}}
                     <x-clap-button />
                 {{-- Clap Section --}}
+
 
             </div>
         </div>

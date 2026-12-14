@@ -14,6 +14,5 @@ class FollowerController extends Controller
         return response()->json([
             'followersCount' => $user->followers()->count()
         ]);
-
     }
 }
